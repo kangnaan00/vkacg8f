@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f4f4; color: #222; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 28px 16px 60px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 28px 16px 60px; }
   h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
   .subtitle { font-size: 12px; color: #999; margin-bottom: 24px; }
 
@@ -40,18 +40,20 @@
   .bar-fill { height: 100%; border-radius: 999px; background: #111; transition: width .4s; }
 
   /* 테이블 */
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
-  th { background: #111; color: #fff; font-size: 11px; font-weight: 600; padding: 10px 12px; text-align: left; letter-spacing: .03em; }
-  td { padding: 11px 12px; font-size: 13px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.07); min-width: 640px; }
+  th { background: #111; color: #fff; font-size: 11px; font-weight: 600; padding: 10px 12px; text-align: left; letter-spacing: .03em; white-space: nowrap; }
+  td { padding: 11px 12px; font-size: 13px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; white-space: nowrap; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: #fafafa; }
-  .id-cell a { color: #111; text-decoration: none; font-weight: 600; }
-  .id-cell a:hover { color: #2563eb; }
-  .id-cell a::before { content: "@"; color: #bbb; font-weight: 400; }
+  .id-cell { font-weight: 600; color: #111; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
   .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
   .badge.done { background: #dcfce7; color: #16a34a; }
   .badge.pending { background: #f3f4f6; color: #9ca3af; }
+  .badge.review { background: #fef3c7; color: #d97706; }
+  .link-btn { color: #2563eb; font-size: 13px; text-decoration: none; }
+  .link-btn:hover { text-decoration: underline; }
   .date-cell { font-size: 12px; color: #888; }
 
   @media (max-width: 540px) {
@@ -84,14 +86,14 @@
 
   <!-- 탭 -->
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('성수')">성수</button>
-    <button class="tab" onclick="switchTab('명동')">명동센트럴</button>
-    <button class="tab" onclick="switchTab('홍대')">홍대입구</button>
-    <button class="tab" onclick="switchTab('건대')">건대</button>
-    <button class="tab" onclick="switchTab('대구')">대구</button>
-    <button class="tab" onclick="switchTab('광주')">광주</button>
-    <button class="tab" onclick="switchTab('안성')">안성</button>
-    <button class="tab" onclick="switchTab('안산')">안산</button>
+    <button class="tab active" onclick="switchTab('성수', this)">성수</button>
+    <button class="tab" onclick="switchTab('명동', this)">명동센트럴</button>
+    <button class="tab" onclick="switchTab('홍대', this)">홍대입구</button>
+    <button class="tab" onclick="switchTab('건대', this)">건대</button>
+    <button class="tab" onclick="switchTab('대구', this)">대구</button>
+    <button class="tab" onclick="switchTab('광주', this)">광주</button>
+    <button class="tab" onclick="switchTab('안성', this)">안성</button>
+    <button class="tab" onclick="switchTab('안산', this)">안산</button>
   </div>
 
   <!-- 성수 -->
@@ -101,24 +103,61 @@
         <div style="font-size:14px;font-weight:700;">성수</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">5,500,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">3,050,000</span></span>
-          <span><span class="lbl">잔여</span><span class="num remain">2,450,000</span></span>
+          <span><span class="lbl">확정</span><span class="num used">1,630,000</span></span>
+          <span><span class="lbl">잔여</span><span class="num remain">3,870,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:55.5%"></div></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:29.6%"></div></div>
     </div>
+    <div class="table-wrap">
     <table>
-      <thead><tr><th>아이디</th><th>단가</th></tr></thead>
+      <thead><tr>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>지점</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th>
+      </tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/someda._.ily/reels/" target="_blank">someda._.ily</a></td><td class="num">800,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/juy.note/reels/" target="_blank">juy.note</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/99_juback/reels/" target="_blank">99_juback</a></td><td class="num">350,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/thu__ravel/reels/" target="_blank">thu__ravel</a></td><td class="num">650,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/travel_chloee/reels/" target="_blank">travel_chloee</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/j_o_o_sy/" target="_blank">j_o_o_sy</a></td><td class="num">350,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/gamsung_queen/" target="_blank">gamsung_queen</a></td><td class="num">1,000,000</td></tr>
+        <tr>
+          <td class="id-cell">muket_trip</td>
+          <td><a href="https://www.instagram.com/muket_trip/reels/" target="_blank" class="link-btn">↗</a></td>
+          <td><span class="badge done">확정</span></td>
+          <td class="num">780,000</td>
+          <td>성수</td>
+          <td class="num">7.1</td>
+          <td class="num">110,389</td>
+          <td class="num">1,210</td>
+        </tr>
+        <tr>
+          <td class="id-cell">foodie_log_</td>
+          <td><a href="https://www.instagram.com/foodie_log_/reels/" target="_blank" class="link-btn">↗</a></td>
+          <td><span class="badge done">확정</span></td>
+          <td class="num">670,000</td>
+          <td>성수</td>
+          <td class="num">4.4</td>
+          <td class="num">151,067</td>
+          <td class="num">1,091</td>
+        </tr>
+        <tr>
+          <td class="id-cell">kkeong_25</td>
+          <td><a href="https://www.instagram.com/kkeong_25/reels/" target="_blank" class="link-btn">↗</a></td>
+          <td><span class="badge done">확정</span></td>
+          <td class="num">180,000</td>
+          <td>성수</td>
+          <td class="num">0.81</td>
+          <td class="num">222,307</td>
+          <td class="num">231</td>
+        </tr>
+        <tr>
+          <td class="id-cell">anotherdoor_travel</td>
+          <td><a href="https://www.instagram.com/anotherdoor_travel/reels/" target="_blank" class="link-btn">↗</a></td>
+          <td><span class="badge review">대표님확인</span></td>
+          <td class="num">350,000</td>
+          <td>성수</td>
+          <td class="num">5.0</td>
+          <td class="num">70,000</td>
+          <td class="num">1,017</td>
+        </tr>
       </tbody>
     </table>
+    </div>
   </div>
 
   <!-- 명동센트럴 -->
@@ -137,11 +176,11 @@
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/themukeou/reels/" target="_blank">themukeou</a></td><td class="num">600,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/muk_mukji/reels/" target="_blank">muk_mukji</a></td><td class="num">480,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/reel/DdjFhXoTqBX/" target="_blank">optatum_somnium</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/muk_bi/reels/" target="_blank">muk_bi</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/namuriki" target="_blank">namuriki</a></td><td class="num">600,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/themukeou/reels/" target="_blank" class="link-btn">themukeou</a></td><td class="num">600,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/muk_mukji/reels/" target="_blank" class="link-btn">muk_mukji</a></td><td class="num">480,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/reel/DdjFhXoTqBX/" target="_blank" class="link-btn">optatum_somnium</a></td><td class="num">500,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/muk_bi/reels/" target="_blank" class="link-btn">muk_bi</a></td><td class="num">400,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/namuriki" target="_blank" class="link-btn">namuriki</a></td><td class="num">600,000</td></tr>
       </tbody>
     </table>
   </div>
@@ -153,22 +192,31 @@
         <div style="font-size:14px;font-weight:700;">홍대입구</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">4,000,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">2,550,000</span></span>
-          <span><span class="lbl">잔여</span><span class="num remain">1,450,000</span></span>
+          <span><span class="lbl">확정</span><span class="num used">600,000</span></span>
+          <span><span class="lbl">잔여</span><span class="num remain">3,400,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:63.75%"></div></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:15%"></div></div>
     </div>
+    <div class="table-wrap">
     <table>
-      <thead><tr><th>아이디</th><th>단가</th></tr></thead>
+      <thead><tr>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>지점</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th>
+      </tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/hid_zip/reels/" target="_blank">hid_zip</a></td><td class="num">750,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/mogura_gram/reels/" target="_blank">mogura_gram</a></td><td class="num">300,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/ha.liday/reels/" target="_blank">ha.liday</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/yuura_ii/" target="_blank">yuura_ii</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/jello_haa/reels/" target="_blank">jello_haa</a></td><td class="num">600,000</td></tr>
+        <tr>
+          <td class="id-cell">ee_nue</td>
+          <td><a href="https://www.instagram.com/ee_nue/reels/" target="_blank" class="link-btn">↗</a></td>
+          <td><span class="badge done">확정</span></td>
+          <td class="num">600,000</td>
+          <td>홍대</td>
+          <td class="num">2.7</td>
+          <td class="num">222,307</td>
+          <td class="num">352</td>
+        </tr>
       </tbody>
     </table>
+    </div>
   </div>
 
   <!-- 건대 -->
@@ -178,21 +226,31 @@
         <div style="font-size:14px;font-weight:700;">건대</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">2,500,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">1,250,000</span></span>
-          <span><span class="lbl">잔여</span><span class="num remain">1,250,000</span></span>
+          <span><span class="lbl">확정</span><span class="num used">400,000</span></span>
+          <span><span class="lbl">잔여</span><span class="num remain">2,100,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:50%"></div></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:16%"></div></div>
     </div>
+    <div class="table-wrap">
     <table>
-      <thead><tr><th>아이디</th><th>단가</th></tr></thead>
+      <thead><tr>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>지점</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th>
+      </tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/popup_dangni/reels/" target="_blank">popup_dangni</a></td><td class="num">550,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/reel/DZemGS1ybwH/" target="_blank">ye._.bbiiii</a></td><td class="num">250,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/jjupteacher_k/reels/" target="_blank">jjupteacher_k</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/_foodmoa_/reels/" target="_blank">_foodmoa_</a></td><td class="num">300,000</td></tr>
+        <tr>
+          <td class="id-cell">mukbbo_date</td>
+          <td><a href="https://www.instagram.com/mukbbo_date/reels/" target="_blank" class="link-btn">↗</a></td>
+          <td><span class="badge done">확정</span></td>
+          <td class="num">400,000</td>
+          <td>건대</td>
+          <td class="num">1.8</td>
+          <td class="num">222,307</td>
+          <td class="num">1,509</td>
+        </tr>
       </tbody>
     </table>
+    </div>
   </div>
 
   <!-- 대구 -->
@@ -211,11 +269,11 @@
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/jijunghappy/" target="_blank">jijunghappy</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/hyozero_919/" target="_blank">hyozero_919</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/daegu_archive_/reels/" target="_blank">daegu_archive_</a></td><td class="num">300,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/m.m_jyori/" target="_blank">m.m_jyori</a></td><td class="num">600,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/yoon.min.ga.0513/" target="_blank">yoon.min.ga.0513</a></td><td class="num">361,550</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/jijunghappy/" target="_blank" class="link-btn">jijunghappy</a></td><td class="num">500,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/hyozero_919/" target="_blank" class="link-btn">hyozero_919</a></td><td class="num">400,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/daegu_archive_/reels/" target="_blank" class="link-btn">daegu_archive_</a></td><td class="num">300,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/m.m_jyori/" target="_blank" class="link-btn">m.m_jyori</a></td><td class="num">600,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/yoon.min.ga.0513/" target="_blank" class="link-btn">yoon.min.ga.0513</a></td><td class="num">361,550</td></tr>
       </tbody>
     </table>
   </div>
@@ -236,11 +294,11 @@
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/jollypong_o.o" target="_blank">jollypong_o.o</a></td><td class="num">250,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/adele_1017/reels/" target="_blank">adele_1017</a></td><td class="num">350,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/gyun_foodstory/" target="_blank">gyun_foodstory</a></td><td class="num">200,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/minggeurae/reels/" target="_blank">minggeurae</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">ruyuan_food</a></td><td class="num">500,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/jollypong_o.o" target="_blank" class="link-btn">jollypong_o.o</a></td><td class="num">250,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/adele_1017/reels/" target="_blank" class="link-btn">adele_1017</a></td><td class="num">350,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/gyun_foodstory/" target="_blank" class="link-btn">gyun_foodstory</a></td><td class="num">200,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/minggeurae/reels/" target="_blank" class="link-btn">minggeurae</a></td><td class="num">400,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/ruyuan_food/reels/" target="_blank" class="link-btn">ruyuan_food</a></td><td class="num">500,000</td></tr>
       </tbody>
     </table>
   </div>
@@ -261,12 +319,12 @@
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/woonimong" target="_blank">woonimong</a></td><td class="num">200,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/due.foodie/" target="_blank">due.foodie</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/rorocouple_trip/" target="_blank">rorocouple_trip</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/chocomi_travel" target="_blank">chocomi_travel</a></td><td class="num">550,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/hhh___j_y/reels/" target="_blank">hhh___j_y</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/zzin.foodie/reels/" target="_blank">zzin.foodie</a></td><td class="num">250,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/woonimong" target="_blank" class="link-btn">woonimong</a></td><td class="num">200,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/due.foodie/" target="_blank" class="link-btn">due.foodie</a></td><td class="num">400,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/rorocouple_trip/" target="_blank" class="link-btn">rorocouple_trip</a></td><td class="num">500,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/chocomi_travel" target="_blank" class="link-btn">chocomi_travel</a></td><td class="num">550,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/hhh___j_y/reels/" target="_blank" class="link-btn">hhh___j_y</a></td><td class="num">500,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/zzin.foodie/reels/" target="_blank" class="link-btn">zzin.foodie</a></td><td class="num">250,000</td></tr>
       </tbody>
     </table>
   </div>
@@ -287,21 +345,21 @@
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/silvery_ooo/" target="_blank">silvery_ooo</a></td><td class="num">750,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/muk_selin" target="_blank">muk_selin</a></td><td class="num">380,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/opetion_h/reels/" target="_blank">opetion_h</a></td><td class="num">750,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/sieer.mag/reels/" target="_blank">sieer.mag</a></td><td class="num">350,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/silvery_ooo/" target="_blank" class="link-btn">silvery_ooo</a></td><td class="num">750,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/muk_selin" target="_blank" class="link-btn">muk_selin</a></td><td class="num">380,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/opetion_h/reels/" target="_blank" class="link-btn">opetion_h</a></td><td class="num">750,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/sieer.mag/reels/" target="_blank" class="link-btn">sieer.mag</a></td><td class="num">350,000</td></tr>
       </tbody>
     </table>
   </div>
 
 </div>
 <script>
-function switchTab(id) {
+function switchTab(id, el) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
-  event.target.classList.add('active');
+  el.classList.add('active');
 }
 </script>
 </body>
