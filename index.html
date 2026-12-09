@@ -11,10 +11,11 @@
   h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
   .subtitle { font-size: 12px; color: #999; margin-bottom: 24px; }
 
-  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 28px; }
-  .summary-card { background: #fff; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 28px; }
+  .summary-card { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
   .summary-card .label { font-size: 11px; color: #999; margin-bottom: 4px; }
-  .summary-card .value { font-size: 18px; font-weight: 700; }
+  .summary-card .value { font-size: 17px; font-weight: 700; }
+  .summary-card.review-card .value { color: #d97706; }
   .summary-card.remain .value { color: #2563eb; }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
@@ -25,15 +26,22 @@
   .panel.active { display: block; }
 
   .budget-bar-wrap { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
-  .budget-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .budget-nums { display: flex; gap: 20px; font-size: 13px; }
+  .budget-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .budget-nums { display: flex; gap: 16px; font-size: 13px; flex-wrap: wrap; }
   .budget-nums span { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
   .budget-nums .lbl { font-size: 10px; color: #999; }
   .budget-nums .num { font-weight: 700; }
-  .budget-nums .num.used { color: #111; }
+  .budget-nums .num.confirmed { color: #111; }
+  .budget-nums .num.pending { color: #d97706; }
   .budget-nums .num.remain { color: #2563eb; }
-  .bar-bg { background: #eee; border-radius: 999px; height: 8px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; background: #111; transition: width .4s; }
+  .bar-bg { background: #eee; border-radius: 999px; height: 8px; overflow: hidden; display: flex; }
+  .bar-confirmed { height: 100%; background: #111; }
+  .bar-review { height: 100%; background: #fbbf24; }
+  .bar-legend { display: flex; gap: 14px; margin-top: 7px; }
+  .bar-legend span { font-size: 10px; color: #999; display: flex; align-items: center; gap: 4px; }
+  .bar-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+  .bar-legend .leg-confirmed::before { background: #111; }
+  .bar-legend .leg-review::before { background: #fbbf24; }
 
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
@@ -51,8 +59,8 @@
   .link-btn:hover { text-decoration: underline; }
   .section-label { font-size: 11px; font-weight: 700; color: #d97706; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 7px 14px; margin: 16px 0 8px; display: inline-block; }
 
-  @media (max-width: 540px) {
-    .summary { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 600px) {
+    .summary { grid-template-columns: repeat(2, 1fr); }
     .summary-card .value { font-size: 15px; }
     th, td { padding: 9px 9px; font-size: 12px; }
   }
@@ -63,21 +71,27 @@
   <h1>앰플레이그라운드</h1>
   <p class="subtitle">지역별 예산 현황</p>
 
+  <!-- 총계 -->
   <div class="summary">
     <div class="summary-card">
       <div class="label">총 예산</div>
       <div class="value">2,500만</div>
     </div>
     <div class="summary-card">
-      <div class="label">사용</div>
+      <div class="label">확정 사용</div>
       <div class="value">1,792만</div>
+    </div>
+    <div class="summary-card review-card">
+      <div class="label">+확인중 포함</div>
+      <div class="value">2,090만</div>
     </div>
     <div class="summary-card remain">
       <div class="label">잔여</div>
-      <div class="value">708만</div>
+      <div class="value">410만</div>
     </div>
   </div>
 
+  <!-- 탭 -->
   <div class="tabs">
     <button class="tab active" onclick="switchTab('성수', this)">성수</button>
     <button class="tab" onclick="switchTab('명동', this)">명동센트럴</button>
@@ -96,11 +110,19 @@
         <div style="font-size:14px;font-weight:700;">성수</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">5,500,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">3,050,000</span></span>
-          <span><span class="lbl">잔여</span><span class="num remain">2,450,000</span></span>
+          <span><span class="lbl">확정</span><span class="num confirmed">3,050,000</span></span>
+          <span><span class="lbl">+확인중</span><span class="num pending">1,980,000</span></span>
+          <span><span class="lbl">잔여</span><span class="num remain">470,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:55.5%"></div></div>
+      <div class="bar-bg">
+        <div class="bar-confirmed" style="width:55.5%"></div>
+        <div class="bar-review" style="width:36%"></div>
+      </div>
+      <div class="bar-legend">
+        <span class="leg-confirmed">확정</span>
+        <span class="leg-review">대표님확인 포함 시</span>
+      </div>
     </div>
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
@@ -161,11 +183,11 @@
         <div style="font-size:14px;font-weight:700;">명동센트럴</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">3,000,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">2,580,000</span></span>
+          <span><span class="lbl">사용</span><span class="num confirmed">2,580,000</span></span>
           <span><span class="lbl">잔여</span><span class="num remain">420,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:86%"></div></div>
+      <div class="bar-bg"><div class="bar-confirmed" style="width:86%"></div></div>
     </div>
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
@@ -186,11 +208,19 @@
         <div style="font-size:14px;font-weight:700;">홍대입구</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">4,000,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">2,550,000</span></span>
-          <span><span class="lbl">잔여</span><span class="num remain">1,450,000</span></span>
+          <span><span class="lbl">확정</span><span class="num confirmed">2,550,000</span></span>
+          <span><span class="lbl">+확인중</span><span class="num pending">600,000</span></span>
+          <span><span class="lbl">잔여</span><span class="num remain">850,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:63.75%"></div></div>
+      <div class="bar-bg">
+        <div class="bar-confirmed" style="width:63.75%"></div>
+        <div class="bar-review" style="width:15%"></div>
+      </div>
+      <div class="bar-legend">
+        <span class="leg-confirmed">확정</span>
+        <span class="leg-review">대표님확인 포함 시</span>
+      </div>
     </div>
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
@@ -228,11 +258,19 @@
         <div style="font-size:14px;font-weight:700;">건대</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">2,500,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">1,250,000</span></span>
-          <span><span class="lbl">잔여</span><span class="num remain">1,250,000</span></span>
+          <span><span class="lbl">확정</span><span class="num confirmed">1,250,000</span></span>
+          <span><span class="lbl">+확인중</span><span class="num pending">400,000</span></span>
+          <span><span class="lbl">잔여</span><span class="num remain">850,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:50%"></div></div>
+      <div class="bar-bg">
+        <div class="bar-confirmed" style="width:50%"></div>
+        <div class="bar-review" style="width:16%"></div>
+      </div>
+      <div class="bar-legend">
+        <span class="leg-confirmed">확정</span>
+        <span class="leg-review">대표님확인 포함 시</span>
+      </div>
     </div>
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
@@ -240,7 +278,7 @@
         <tr><td class="id-cell"><a href="https://www.instagram.com/popup_dangni/reels/" target="_blank" class="link-btn">popup_dangni</a></td><td class="num">550,000</td></tr>
         <tr><td class="id-cell"><a href="https://www.instagram.com/reel/DZemGS1ybwH/" target="_blank" class="link-btn">ye._.bbiiii</a></td><td class="num">250,000</td></tr>
         <tr><td class="id-cell"><a href="https://www.instagram.com/jjupteacher_k/reels/" target="_blank" class="link-btn">jjupteacher_k</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/_foodmoa_/reels/" target="_blank" class="link-btn">_foodmoa_</a></td><td class="num">300,000</td></tr>
+        <tr><td class="id-cell"><a href="https://www.instagram.com/\_foodmoa\_/reels/" target="_blank" class="link-btn">_foodmoa_</a></td><td class="num">300,000</td></tr>
       </tbody>
     </table>
     <div class="section-label">⚠ 대표님 확인 필요</div>
@@ -269,11 +307,11 @@
         <div style="font-size:14px;font-weight:700;">대구</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">2,500,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">2,161,550</span></span>
+          <span><span class="lbl">사용</span><span class="num confirmed">2,161,550</span></span>
           <span><span class="lbl">잔여</span><span class="num remain">338,450</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:86.5%"></div></div>
+      <div class="bar-bg"><div class="bar-confirmed" style="width:86.5%"></div></div>
     </div>
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
@@ -294,11 +332,11 @@
         <div style="font-size:14px;font-weight:700;">광주</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">2,500,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">1,700,000</span></span>
+          <span><span class="lbl">사용</span><span class="num confirmed">1,700,000</span></span>
           <span><span class="lbl">잔여</span><span class="num remain">800,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:68%"></div></div>
+      <div class="bar-bg"><div class="bar-confirmed" style="width:68%"></div></div>
     </div>
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
@@ -319,11 +357,11 @@
         <div style="font-size:14px;font-weight:700;">안성</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">2,500,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">2,400,000</span></span>
+          <span><span class="lbl">사용</span><span class="num confirmed">2,400,000</span></span>
           <span><span class="lbl">잔여</span><span class="num remain">100,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:96%"></div></div>
+      <div class="bar-bg"><div class="bar-confirmed" style="width:96%"></div></div>
     </div>
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
@@ -345,11 +383,11 @@
         <div style="font-size:14px;font-weight:700;">안산</div>
         <div class="budget-nums">
           <span><span class="lbl">예산</span><span class="num">2,500,000</span></span>
-          <span><span class="lbl">사용</span><span class="num used">2,230,000</span></span>
+          <span><span class="lbl">사용</span><span class="num confirmed">2,230,000</span></span>
           <span><span class="lbl">잔여</span><span class="num remain">270,000</span></span>
         </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" style="width:89.2%"></div></div>
+      <div class="bar-bg"><div class="bar-confirmed" style="width:89.2%"></div></div>
     </div>
     <table>
       <thead><tr><th>아이디</th><th>단가</th></tr></thead>
