@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f4f4; color: #222; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 28px 16px 60px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 16px 60px; }
   h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
   .subtitle { font-size: 12px; color: #999; margin-bottom: 24px; }
 
@@ -38,8 +38,7 @@
   .bar-over { height: 100%; background: #dc2626; }
 
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
-  .table-wrap table { min-width: 640px; border-radius: 0 0 10px 10px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.07); min-width: 760px; }
   th { background: #111; color: #fff; font-size: 11px; font-weight: 600; padding: 10px 12px; text-align: left; letter-spacing: .03em; white-space: nowrap; }
   td { padding: 11px 12px; font-size: 13px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; white-space: nowrap; }
   tr:last-child td { border-bottom: none; }
@@ -47,14 +46,15 @@
   .id-cell { font-weight: 600; color: #111; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
   .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
-  .badge.done { background: #dcfce7; color: #16a34a; }
-  .badge.guide { background: #dbeafe; color: #1d4ed8; }
+  .badge.done     { background: #dcfce7; color: #16a34a; }
+  .badge.guide    { background: #dbeafe; color: #1d4ed8; }
   .badge.shooting { background: #ede9fe; color: #7c3aed; }
   .badge.confirm-status { background: #fef3c7; color: #d97706; }
-  .badge.nego { background: #f3f4f6; color: #6b7280; }
-  .badge.ceo { background: #fce7f3; color: #9d174d; }
+  .badge.nego     { background: #f3f4f6; color: #6b7280; }
+  .badge.ceo      { background: #fce7f3; color: #9d174d; }
   .link-btn { color: #2563eb; font-size: 13px; text-decoration: none; }
   .link-btn:hover { text-decoration: underline; }
+  .na { color: #bbb; }
 
   @media (max-width: 600px) {
     .summary { grid-template-columns: repeat(3, 1fr); }
@@ -107,82 +107,24 @@
           <span><span class="lbl">잔여</span><span class="num remain">20,000</span></span>
         </div>
       </div>
-      <div class="bar-bg">
-        <div class="bar-over" style="width:100%"></div>
-      </div>
+      <div class="bar-bg"><div class="bar-over" style="width:100%"></div></div>
     </div>
-    <div class="table-wrap">
-    <table>
+    <div class="table-wrap"><table>
       <thead><tr>
-        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th><th>업로드링크</th>
       </tr></thead>
       <tbody>
-        <tr>
-          <td class="id-cell">someda._.ily</td>
-          <td><a href="https://www.instagram.com/someda._.ily/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge done">업로드완료</span></td>
-          <td class="num">800,000</td><td class="num">10.0</td><td class="num">76,400</td><td class="num">53.2</td>
-          <td>12.2</td><td>12.5</td>
-        </tr>
-        <tr>
-          <td class="id-cell">juy.note</td>
-          <td><a href="https://www.instagram.com/juy.note/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge done">업로드완료</span></td>
-          <td class="num">400,000</td><td class="num">5.74</td><td class="num">69,685</td><td class="num">54.0</td>
-          <td>12.2</td><td>12.5</td>
-        </tr>
-        <tr>
-          <td class="id-cell">99_juback</td>
-          <td><a href="https://www.instagram.com/99_juback/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge confirm-status">컨펌중</span></td>
-          <td class="num">350,000</td><td class="num">2.10</td><td class="num">167,250</td><td class="num">143.8</td>
-          <td>12.4</td><td>12.7</td>
-        </tr>
-        <tr>
-          <td class="id-cell">thu__ravel</td>
-          <td><a href="https://www.instagram.com/thu__ravel/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge shooting">촬영완료</span></td>
-          <td class="num">650,000</td><td class="num">0.61</td><td class="num">982,799</td><td class="num">189.7</td>
-          <td>12.5</td><td>12.10</td>
-        </tr>
-        <tr>
-          <td class="id-cell">travel_chloee</td>
-          <td><a href="https://www.instagram.com/travel_chloee/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge done">업로드완료</span></td>
-          <td class="num">500,000</td><td class="num">1.53</td><td class="num">325,848</td><td class="num">86.8</td>
-          <td>12.5</td><td>12.9</td>
-        </tr>
-        <tr>
-          <td class="id-cell">j_o_o_sy</td>
-          <td><a href="https://www.instagram.com/j_o_o_sy/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge done">업로드완료</span></td>
-          <td class="num">350,000</td><td class="num">6.89</td><td class="num">58,019</td><td class="num">54.9</td>
-          <td>12.7</td><td>12.9</td>
-        </tr>
-        <tr>
-          <td class="id-cell">gamsung_queen</td>
-          <td><a href="https://www.instagram.com/gamsung_queen/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge guide">가이드전송완료</span></td>
-          <td class="num">1,000,000</td><td class="num">6.40</td><td class="num">156,571</td><td class="num">607</td>
-          <td>12.10</td><td>12.12</td>
-        </tr>
-        <tr>
-          <td class="id-cell">muket_trip</td>
-          <td><a href="https://www.instagram.com/muket_trip/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge guide">가이드전달완료</span></td>
-          <td class="num">780,000</td><td class="num">7.10</td><td class="num">110,389</td><td class="num">1,210</td>
-          <td>12.12</td><td>12.14</td>
-        </tr>
-        <tr>
-          <td class="id-cell">foodie_log_</td>
-          <td><a href="https://www.instagram.com/foodie_log_/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge guide">가이드전달완료</span></td>
-          <td class="num">650,000</td><td class="num">4.40</td><td class="num">151,067</td><td class="num">1,091</td>
-          <td>12.12</td><td>12.15</td>
-        </tr>
+        <tr><td class="id-cell">someda._.ily</td><td><a href="https://www.instagram.com/someda._.ily/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">800,000</td><td class="num">10.0</td><td class="num">76,400</td><td class="num">53.2</td><td>12.2</td><td>12.5</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">juy.note</td><td><a href="https://www.instagram.com/juy.note/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">400,000</td><td class="num">5.74</td><td class="num">69,685</td><td class="num">54.0</td><td>12.2</td><td>12.5</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">99_juback</td><td><a href="https://www.instagram.com/99_juback/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge confirm-status">컨펌중</span></td><td class="num">350,000</td><td class="num">2.10</td><td class="num">167,250</td><td class="num">143.8</td><td>12.4</td><td>12.7</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">thu__ravel</td><td><a href="https://www.instagram.com/thu__ravel/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge shooting">촬영완료</span></td><td class="num">650,000</td><td class="num">0.61</td><td class="num">982,799</td><td class="num">189.7</td><td>12.5</td><td>12.10</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">travel_chloee</td><td><a href="https://www.instagram.com/travel_chloee/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">500,000</td><td class="num">1.53</td><td class="num">325,848</td><td class="num">86.8</td><td>12.5</td><td>12.9</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">j_o_o_sy</td><td><a href="https://www.instagram.com/j_o_o_sy/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">350,000</td><td class="num">6.89</td><td class="num">58,019</td><td class="num">54.9</td><td>12.7</td><td>12.9</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">gamsung_queen</td><td><a href="https://www.instagram.com/gamsung_queen/" target="_blank" class="link-btn">↗</a></td><td><span class="badge guide">가이드전송완료</span></td><td class="num">1,000,000</td><td class="num">6.40</td><td class="num">156,571</td><td class="num">607</td><td>12.10</td><td>12.12</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">muket_trip</td><td><a href="https://www.instagram.com/muket_trip/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge guide">가이드전달완료</span></td><td class="num">780,000</td><td class="num">7.10</td><td class="num">110,389</td><td class="num">1,210</td><td>12.12</td><td>12.14</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">foodie_log_</td><td><a href="https://www.instagram.com/foodie_log_/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge guide">가이드전달완료</span></td><td class="num">650,000</td><td class="num">4.40</td><td class="num">151,067</td><td class="num">1,091</td><td>12.12</td><td>12.15</td><td class="na">—</td></tr>
       </tbody>
-    </table>
-    </div>
+    </table></div>
   </div>
 
   <!-- 명동센트럴 -->
@@ -198,16 +140,18 @@
       </div>
       <div class="bar-bg"><div class="bar-confirmed" style="width:86%"></div></div>
     </div>
-    <table>
-      <thead><tr><th>아이디</th><th>단가</th></tr></thead>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th><th>업로드링크</th>
+      </tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/themukeou/reels/" target="_blank" class="link-btn">themukeou</a></td><td class="num">600,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/muk_mukji/reels/" target="_blank" class="link-btn">muk_mukji</a></td><td class="num">480,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/reel/DdjFhXoTqBX/" target="_blank" class="link-btn">optatum_somnium</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/muk_bi/reels/" target="_blank" class="link-btn">muk_bi</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/namuriki" target="_blank" class="link-btn">namuriki</a></td><td class="num">600,000</td></tr>
+        <tr><td class="id-cell">themukeou</td><td><a href="https://www.instagram.com/themukeou/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">600,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">muk_mukji</td><td><a href="https://www.instagram.com/muk_mukji/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">480,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">optatum_somnium</td><td><a href="https://www.instagram.com/reel/DdjFhXoTqBX/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">500,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">muk_bi</td><td><a href="https://www.instagram.com/muk_bi/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">400,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">namuriki</td><td><a href="https://www.instagram.com/namuriki" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">600,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <!-- 홍대입구 -->
@@ -221,82 +165,24 @@
           <span><span class="lbl">잔여</span><span class="num remain">320,000</span></span>
         </div>
       </div>
-      <div class="bar-bg">
-        <div class="bar-confirmed" style="width:92%"></div>
-      </div>
+      <div class="bar-bg"><div class="bar-confirmed" style="width:92%"></div></div>
     </div>
-    <div class="table-wrap">
-    <table>
+    <div class="table-wrap"><table>
       <thead><tr>
-        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th><th>업로드링크</th>
       </tr></thead>
       <tbody>
-        <tr>
-          <td class="id-cell">hid_zip</td>
-          <td><a href="https://www.instagram.com/hid_zip/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge confirm-status">컨펌중</span></td>
-          <td class="num">750,000</td><td class="num">4.29</td><td class="num">151,338</td><td class="num">47.6</td>
-          <td>12.4</td><td>12.12</td>
-        </tr>
-        <tr>
-          <td class="id-cell">mogura_gram</td>
-          <td><a href="https://www.instagram.com/mogura_gram/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge done">업로드완료</span></td>
-          <td class="num">300,000</td><td class="num">0.75</td><td class="num">401,694</td><td class="num">221.4</td>
-          <td>12.5</td><td>12.9</td>
-        </tr>
-        <tr>
-          <td class="id-cell">ha.liday</td>
-          <td><a href="https://www.instagram.com/ha.liday/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge guide">가이드전달완료</span></td>
-          <td class="num">400,000</td><td class="num">4.10</td><td class="num">97,785</td><td class="num">84.2</td>
-          <td>12.7</td><td>12.9</td>
-        </tr>
-        <tr>
-          <td class="id-cell">yuura_ii</td>
-          <td><a href="https://www.instagram.com/yuura_ii/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge guide">가이드전달완료</span></td>
-          <td class="num">500,000</td><td>—</td><td>—</td><td>—</td>
-          <td>12.9</td><td>12.10</td>
-        </tr>
-        <tr>
-          <td class="id-cell">jello_haa</td>
-          <td><a href="https://www.instagram.com/jello_haa/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge guide">가이드전달완료</span></td>
-          <td class="num">600,000</td><td class="num">7.40</td><td class="num">80,769</td><td class="num">237.7</td>
-          <td>12.8</td><td>12.10</td>
-        </tr>
-        <tr>
-          <td class="id-cell">ee_nue</td>
-          <td><a href="https://www.instagram.com/ee_nue/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td>—</td>
-          <td class="num">600,000</td><td class="num">2.70</td><td class="num">222,307</td><td class="num">352</td>
-          <td>12.14</td><td>12.16</td>
-        </tr>
-        <tr>
-          <td class="id-cell">kkeong_25</td>
-          <td><a href="https://www.instagram.com/kkeong_25/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td>—</td>
-          <td class="num">180,000</td><td class="num">0.81</td><td class="num">222,307</td><td class="num">231</td>
-          <td>—</td><td>—</td>
-        </tr>
-        <tr>
-          <td class="id-cell">anotherdoor_travel</td>
-          <td><a href="https://www.instagram.com/anotherdoor_travel/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge nego">협상중</span></td>
-          <td class="num">350,000</td><td class="num">5.00</td><td class="num">70,000</td><td class="num">1,017</td>
-          <td>12.12</td><td>12.15</td>
-        </tr>
-        <tr>
-          <td class="id-cell">harrysunsoul</td>
-          <td><a href="https://www.instagram.com/harrysunsoul/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge ceo">대표님확인</span></td>
-          <td class="num">250,000</td><td class="num">5.0</td><td class="num">600</td><td class="num">410</td>
-          <td>—</td><td>—</td>
-        </tr>
+        <tr><td class="id-cell">hid_zip</td><td><a href="https://www.instagram.com/hid_zip/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge confirm-status">컨펌중</span></td><td class="num">750,000</td><td class="num">4.29</td><td class="num">151,338</td><td class="num">47.6</td><td>12.4</td><td>12.12</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">mogura_gram</td><td><a href="https://www.instagram.com/mogura_gram/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">300,000</td><td class="num">0.75</td><td class="num">401,694</td><td class="num">221.4</td><td>12.5</td><td>12.9</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">ha.liday</td><td><a href="https://www.instagram.com/ha.liday/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge guide">가이드전달완료</span></td><td class="num">400,000</td><td class="num">4.10</td><td class="num">97,785</td><td class="num">84.2</td><td>12.7</td><td>12.9</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">yuura_ii</td><td><a href="https://www.instagram.com/yuura_ii/" target="_blank" class="link-btn">↗</a></td><td><span class="badge guide">가이드전달완료</span></td><td class="num">500,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td>12.9</td><td>12.10</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">jello_haa</td><td><a href="https://www.instagram.com/jello_haa/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge guide">가이드전달완료</span></td><td class="num">600,000</td><td class="num">7.40</td><td class="num">80,769</td><td class="num">237.7</td><td>12.8</td><td>12.10</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">ee_nue</td><td><a href="https://www.instagram.com/ee_nue/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">600,000</td><td class="num">2.70</td><td class="num">222,307</td><td class="num">352</td><td>12.14</td><td>12.16</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">kkeong_25</td><td><a href="https://www.instagram.com/kkeong_25/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">180,000</td><td class="num">0.81</td><td class="num">222,307</td><td class="num">231</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">anotherdoor_travel</td><td><a href="https://www.instagram.com/anotherdoor_travel/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge nego">협상중</span></td><td class="num">350,000</td><td class="num">5.00</td><td class="num">70,000</td><td class="num">1,017</td><td>12.12</td><td>12.15</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">harrysunsoul</td><td><a href="https://www.instagram.com/harrysunsoul/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge ceo">대표님확인</span></td><td class="num">250,000</td><td class="num">5.0</td><td class="num">600</td><td class="num">410</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
       </tbody>
-    </table>
-    </div>
+    </table></div>
   </div>
 
   <!-- 건대 -->
@@ -310,69 +196,22 @@
           <span><span class="lbl">잔여</span><span class="num remain">600,000</span></span>
         </div>
       </div>
-      <div class="bar-bg">
-        <div class="bar-confirmed" style="width:76%"></div>
-      </div>
+      <div class="bar-bg"><div class="bar-confirmed" style="width:76%"></div></div>
     </div>
-    <div class="table-wrap">
-    <table>
+    <div class="table-wrap"><table>
       <thead><tr>
         <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th><th>업로드링크</th>
       </tr></thead>
       <tbody>
-        <tr>
-          <td class="id-cell">popup_dangni</td>
-          <td><a href="https://www.instagram.com/popup_dangni/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge guide">가이드전달완료</span></td>
-          <td class="num">550,000</td><td class="num">8.37</td><td class="num">65,719</td><td class="num">298</td>
-          <td>12.2</td><td>12.5</td>
-          <td><a href="https://www.instagram.com/reel/Dgjl00pT2dQ/" target="_blank" class="link-btn">↗</a></td>
-        </tr>
-        <tr>
-          <td class="id-cell">ye._.bbiiii</td>
-          <td><a href="https://www.instagram.com/reel/DZemGS1ybwH/" target="_blank" class="link-btn">↗</a></td>
-          <td>—</td>
-          <td class="num">250,000</td><td class="num">9.00</td><td class="num">27,591</td><td class="num">9.3</td>
-          <td>12.2</td><td>12.10</td><td>—</td>
-        </tr>
-        <tr>
-          <td class="id-cell">jjupteacher_k</td>
-          <td><a href="https://www.instagram.com/jjupteacher_k/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge guide">가이드전달완료</span></td>
-          <td class="num">400,000</td><td class="num">1.62</td><td class="num">247,091</td><td class="num">586</td>
-          <td>12.7</td><td>12.10</td><td>—</td>
-        </tr>
-        <tr>
-          <td class="id-cell">_foodmoa_</td>
-          <td><a href="https://www.instagram.com/_foodmoa_/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge guide">가이드전달완료</span></td>
-          <td class="num">300,000</td><td class="num">8.57</td><td class="num">35,000</td><td class="num">500</td>
-          <td>12.11</td><td>12.13</td><td>—</td>
-        </tr>
-        <tr>
-          <td class="id-cell">mukbbo_date</td>
-          <td><a href="https://www.instagram.com/mukbbo_date/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td>—</td>
-          <td class="num">400,000</td><td class="num">1.80</td><td class="num">222,307</td><td class="num">1,509</td>
-          <td>—</td><td>—</td><td>—</td>
-        </tr>
-        <tr>
-          <td class="id-cell">iree.eat</td>
-          <td><a href="https://www.instagram.com/iree.eat/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge ceo">대표님확인</span></td>
-          <td class="num">350,000</td><td class="num">9.0</td><td class="num">300</td><td class="num">1,100</td>
-          <td>—</td><td>—</td><td>—</td>
-        </tr>
-        <tr>
-          <td class="id-cell">muk_pansa_</td>
-          <td><a href="https://www.instagram.com/muk_pansa_/reels/" target="_blank" class="link-btn">↗</a></td>
-          <td><span class="badge ceo">대표님확인</span></td>
-          <td class="num">480,000</td><td class="num">12.0</td><td class="num">400</td><td class="num">1,200</td>
-          <td>—</td><td>—</td><td>—</td>
-        </tr>
+        <tr><td class="id-cell">popup_dangni</td><td><a href="https://www.instagram.com/popup_dangni/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge guide">가이드전달완료</span></td><td class="num">550,000</td><td class="num">8.37</td><td class="num">65,719</td><td class="num">298</td><td>12.2</td><td>12.5</td><td><a href="https://www.instagram.com/reel/Dgjl00pT2dQ/" target="_blank" class="link-btn">↗</a></td></tr>
+        <tr><td class="id-cell">ye._.bbiiii</td><td><a href="https://www.instagram.com/reel/DZemGS1ybwH/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">250,000</td><td class="num">9.00</td><td class="num">27,591</td><td class="num">9.3</td><td>12.2</td><td>12.10</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">jjupteacher_k</td><td><a href="https://www.instagram.com/jjupteacher_k/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge guide">가이드전달완료</span></td><td class="num">400,000</td><td class="num">1.62</td><td class="num">247,091</td><td class="num">586</td><td>12.7</td><td>12.10</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">_foodmoa_</td><td><a href="https://www.instagram.com/_foodmoa_/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge guide">가이드전달완료</span></td><td class="num">300,000</td><td class="num">8.57</td><td class="num">35,000</td><td class="num">500</td><td>12.11</td><td>12.13</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">mukbbo_date</td><td><a href="https://www.instagram.com/mukbbo_date/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">400,000</td><td class="num">1.80</td><td class="num">222,307</td><td class="num">1,509</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">iree.eat</td><td><a href="https://www.instagram.com/iree.eat/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge ceo">대표님확인</span></td><td class="num">350,000</td><td class="num">9.0</td><td class="num">300</td><td class="num">1,100</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">muk_pansa_</td><td><a href="https://www.instagram.com/muk_pansa_/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge ceo">대표님확인</span></td><td class="num">480,000</td><td class="num">12.0</td><td class="num">400</td><td class="num">1,200</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
       </tbody>
-    </table>
-    </div>
+    </table></div>
   </div>
 
   <!-- 대구 -->
@@ -388,16 +227,18 @@
       </div>
       <div class="bar-bg"><div class="bar-confirmed" style="width:86.5%"></div></div>
     </div>
-    <table>
-      <thead><tr><th>아이디</th><th>단가</th></tr></thead>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th><th>업로드링크</th>
+      </tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/jijunghappy/" target="_blank" class="link-btn">jijunghappy</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/hyozero_919/" target="_blank" class="link-btn">hyozero_919</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/daegu_archive_/reels/" target="_blank" class="link-btn">daegu_archive_</a></td><td class="num">300,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/m.m_jyori/" target="_blank" class="link-btn">m.m_jyori</a></td><td class="num">600,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/yoon.min.ga.0513/" target="_blank" class="link-btn">yoon.min.ga.0513</a></td><td class="num">361,550</td></tr>
+        <tr><td class="id-cell">jijunghappy</td><td><a href="https://www.instagram.com/jijunghappy/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">500,000</td><td class="num">4.0</td><td class="num">100,445</td><td class="num">395</td><td>12.2</td><td>12.4</td><td><a href="https://www.instagram.com/reel/DggqQWvo6q7/" target="_blank" class="link-btn">↗</a></td></tr>
+        <tr><td class="id-cell">hyozero_919</td><td><a href="https://www.instagram.com/hyozero_919/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">400,000</td><td class="num">6.1</td><td class="num">65,333</td><td class="num">513</td><td>12.2</td><td>12.10</td><td><a href="https://www.instagram.com/reel/Dgek7WPAlq7/" target="_blank" class="link-btn">↗</a></td></tr>
+        <tr><td class="id-cell">daegu_archive_</td><td><a href="https://www.instagram.com/daegu_archive_/reels/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">300,000</td><td class="num">3.1</td><td class="num">63,667</td><td class="num">229</td><td>12.3</td><td>12.9</td><td><a href="https://www.instagram.com/reel/Dgt_EI7hte9/" target="_blank" class="link-btn">↗</a></td></tr>
+        <tr><td class="id-cell">m.m_jyori</td><td><a href="https://www.instagram.com/m.m_jyori/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">600,000</td><td class="num">2.5</td><td class="num">237,167</td><td class="num">505</td><td>12.3</td><td>12.7</td><td><a href="https://www.instagram.com/reel/Dgq65Cux-B7/" target="_blank" class="link-btn">↗</a></td></tr>
+        <tr><td class="id-cell">yoon.min.ga.0513</td><td><a href="https://www.instagram.com/yoon.min.ga.0513/" target="_blank" class="link-btn">↗</a></td><td><span class="badge done">업로드완료</span></td><td class="num">361,550</td><td class="num">6.0</td><td class="num">59,898</td><td class="num">107</td><td>12.3</td><td>12.12</td><td><a href="https://www.instagram.com/reel/DgouGtmMKCd/" target="_blank" class="link-btn">↗</a></td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <!-- 광주 -->
@@ -413,16 +254,18 @@
       </div>
       <div class="bar-bg"><div class="bar-confirmed" style="width:68%"></div></div>
     </div>
-    <table>
-      <thead><tr><th>아이디</th><th>단가</th></tr></thead>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th><th>업로드링크</th>
+      </tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/jollypong_o.o" target="_blank" class="link-btn">jollypong_o.o</a></td><td class="num">250,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/adele_1017/reels/" target="_blank" class="link-btn">adele_1017</a></td><td class="num">350,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/gyun_foodstory/" target="_blank" class="link-btn">gyun_foodstory</a></td><td class="num">200,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/minggeurae/reels/" target="_blank" class="link-btn">minggeurae</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/ruyuan_food/reels/" target="_blank" class="link-btn">ruyuan_food</a></td><td class="num">500,000</td></tr>
+        <tr><td class="id-cell">jollypong_o.o</td><td><a href="https://www.instagram.com/jollypong_o.o" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">250,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">adele_1017</td><td><a href="https://www.instagram.com/adele_1017/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">350,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">gyun_foodstory</td><td><a href="https://www.instagram.com/gyun_foodstory/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">200,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">minggeurae</td><td><a href="https://www.instagram.com/minggeurae/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">400,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">ruyuan_food</td><td><a href="https://www.instagram.com/ruyuan_food/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">500,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <!-- 안성 -->
@@ -438,17 +281,19 @@
       </div>
       <div class="bar-bg"><div class="bar-confirmed" style="width:96%"></div></div>
     </div>
-    <table>
-      <thead><tr><th>아이디</th><th>단가</th></tr></thead>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th><th>업로드링크</th>
+      </tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/woonimong" target="_blank" class="link-btn">woonimong</a></td><td class="num">200,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/due.foodie/" target="_blank" class="link-btn">due.foodie</a></td><td class="num">400,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/rorocouple_trip/" target="_blank" class="link-btn">rorocouple_trip</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/chocomi_travel" target="_blank" class="link-btn">chocomi_travel</a></td><td class="num">550,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/hhh___j_y/reels/" target="_blank" class="link-btn">hhh___j_y</a></td><td class="num">500,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/zzin.foodie/reels/" target="_blank" class="link-btn">zzin.foodie</a></td><td class="num">250,000</td></tr>
+        <tr><td class="id-cell">woonimong</td><td><a href="https://www.instagram.com/woonimong" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">200,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">due.foodie</td><td><a href="https://www.instagram.com/due.foodie/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">400,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">rorocouple_trip</td><td><a href="https://www.instagram.com/rorocouple_trip/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">500,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">chocomi_travel</td><td><a href="https://www.instagram.com/chocomi_travel" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">550,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">hhh___j_y</td><td><a href="https://www.instagram.com/hhh___j_y/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">500,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">zzin.foodie</td><td><a href="https://www.instagram.com/zzin.foodie/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">250,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <!-- 안산 -->
@@ -464,15 +309,17 @@
       </div>
       <div class="bar-bg"><div class="bar-confirmed" style="width:89.2%"></div></div>
     </div>
-    <table>
-      <thead><tr><th>아이디</th><th>단가</th></tr></thead>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>아이디</th><th>링크</th><th>진행상태</th><th>단가</th><th>CPV</th><th>평균조회수</th><th>저장공유단가</th><th>촬영</th><th>업로드</th><th>업로드링크</th>
+      </tr></thead>
       <tbody>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/silvery_ooo/" target="_blank" class="link-btn">silvery_ooo</a></td><td class="num">750,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/muk_selin" target="_blank" class="link-btn">muk_selin</a></td><td class="num">380,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/opetion_h/reels/" target="_blank" class="link-btn">opetion_h</a></td><td class="num">750,000</td></tr>
-        <tr><td class="id-cell"><a href="https://www.instagram.com/sieer.mag/reels/" target="_blank" class="link-btn">sieer.mag</a></td><td class="num">350,000</td></tr>
+        <tr><td class="id-cell">silvery_ooo</td><td><a href="https://www.instagram.com/silvery_ooo/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">750,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">muk_selin</td><td><a href="https://www.instagram.com/muk_selin" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">380,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">opetion_h</td><td><a href="https://www.instagram.com/opetion_h/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">750,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
+        <tr><td class="id-cell">sieer.mag</td><td><a href="https://www.instagram.com/sieer.mag/reels/" target="_blank" class="link-btn">↗</a></td><td class="na">—</td><td class="num">350,000</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td class="na">—</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
 </div>
